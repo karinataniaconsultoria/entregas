@@ -6,7 +6,7 @@
 
   // ---- onde as respostas ficam ----
   // O rascunho fica no navegador; o botão "Enviar resposta" manda para a planilha (Apps Script), que avisa por e-mail.
-  const ENDPOINT = ""; // endereço do Apps Script, termina em /exec
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbyAB1iEeMlwL1ZDLtW7fJCHCfVWZxt1UO3IjjT9UQUFNTUkqf1uhgzBY_ZRZezanUxEtA/exec"; // endereço do Apps Script, termina em /exec
   const CHAVE = "76a6d52b1fda5142"; // igual à do apps-script/Codigo.gs
   const chave = i => `entregas:${D.id}:${i.id}:v${i.versao}`;
   const ler = i => { try { return JSON.parse(localStorage.getItem(chave(i))) || {}; } catch { return {}; } };
