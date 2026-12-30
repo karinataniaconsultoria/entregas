@@ -1,0 +1,67 @@
+/* Visual comum a todos os clientes. As quatro cores da marca vêm do index.html de cada cliente. */
+:root{color-scheme:light;--tinta:#181B19;--cinza:#58615B;--linha:#DADFD9;--ajuste:#8A4B12;--ajuste-fundo:#FBEEDD;--ok-fundo:#E1EEE7;--lado:clamp(20px,4vw,56px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.5 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--detalhe);outline-offset:3px}
+.miolo{max-width:1120px;margin:0 auto;padding-inline:var(--lado)}
+
+.topo{background:var(--forte);color:#fff}
+.topo .miolo{display:flex;align-items:center;gap:clamp(18px,3vw,32px);padding-block:clamp(30px,5vw,56px)}
+.topo img{width:clamp(76px,11vw,116px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 12%;border:3px solid var(--detalhe);flex:none}
+h1{font-size:clamp(1.8rem,4.4vw,3rem)}
+.topo p{margin-top:10px;color:#DCE6E1;max-width:52ch}
+
+section{padding-block:clamp(38px,5vw,64px)}
+section+section{background:var(--suave)}
+h2{font-size:clamp(1.5rem,2.8vw,2rem)}
+.sub{margin-top:8px;color:var(--cinza);max-width:60ch}
+section+section .sub{color:#4D554F}
+
+.info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;margin-top:26px}
+.info h3{font-size:1.5rem}.info p{margin:10px 0 20px;color:var(--cinza);max-width:46ch}
+.imagem{display:block;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:var(--suave)}
+.imagem img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .3s}
+.imagem:hover img{transform:scale(1.02)}
+.abrir{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:8px;background:var(--forte);color:#fff;font-weight:600;text-decoration:none}
+.abrir:hover{background:var(--fundo-forte)}
+
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.conta{font-weight:600;color:var(--forte)}
+.grupo{margin-top:34px}
+.grupo>h3{font-size:1.35rem}
+.itens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:20px}
+.item{background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.item .imagem{border:0;border-bottom:1px solid var(--linha);border-radius:0}
+.corpo{padding:22px;display:grid;gap:18px}
+.nome{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.nome h4{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+.estado{font-size:.92rem;font-weight:600;color:var(--cinza)}
+.item[data-estado=aprovado] .estado{color:var(--forte)}
+.item[data-estado=ajustes] .estado{color:var(--ajuste)}
+.corpo .abrir{justify-self:start}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+.caixa{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid #B9C1BA;border-radius:8px;cursor:pointer;font-weight:500}
+.caixa:hover{border-color:var(--forte)}
+.caixa input{width:22px;height:22px;margin:0;accent-color:var(--forte);flex:none;cursor:pointer}
+.caixa:has([value=aprovado]:checked){background:var(--ok-fundo);border-color:var(--forte)}
+.caixa:has([value=ajustes]:checked){background:var(--ajuste-fundo);border-color:var(--ajuste)}
+.caixa [value=ajustes]{accent-color:var(--ajuste)}
+.obs label{display:block;font-weight:600;margin-bottom:8px}
+.obs textarea{display:block;width:100%;min-height:104px;padding:12px 14px;border:1px solid #B9C1BA;border-radius:8px;background:#fff;resize:vertical}
+.enviar{margin-top:14px;min-height:48px;padding:10px 22px;border:2px solid var(--forte);border-radius:8px;background:#fff;color:var(--forte);font:inherit;font-weight:600;cursor:pointer}
+.enviar:hover:enabled{background:var(--forte);color:#fff}
+.enviar:disabled{border-color:transparent;background:var(--ok-fundo);cursor:default}
+.salvo{min-height:1.5em;margin-top:6px;font-size:.92rem;color:var(--cinza)}
+.rodape{padding-block:26px;font-size:.95rem;color:var(--cinza)}
+
+@media (max-width:720px){
+  .info{grid-template-columns:1fr}
+  .corpo{padding:18px}
+  .abrir,.enviar{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
